@@ -1,0 +1,150 @@
+
+.profile-3d {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+}
+
+
+.profile-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 800ms cubic-bezier(.16,.9,.2,1);
+}
+
+.profile-3d:hover .profile-inner {
+  transform: rotateY(180deg);
+}
+
+.profile-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+
+.profile-front {
+  background: var(--card);
+}
+
+.profile-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.profile-back {
+  transform: rotateY(180deg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+
+  background: linear-gradient(
+    120deg,
+    #1e6ef0,
+    #0f2230,
+    #1e6ef0
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 6s ease infinite;
+}
+
+
+.profile-back h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.profile-back p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+
+.detail-item .label {
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.detail-item .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+
+body.light .profile-back {
+  background: linear-gradient(
+    120deg,
+    #dce8ff,  
+    #5c7ade,  
+    #5d67c6    
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+
+  color: #0b1220;
+}
+
+body.light .detail-item {
+  background: rgba(255,255,255,0.75);
+  border-color: rgba(13,30,90,0.12);
+}
+
+body.light .detail-item .label {
+  color: #55606a;
+}
+
+body.light .detail-item .value {
+  color: #0b1220;
+}
+
+
+@media (max-width: 980px) {
+  .profile-3d:hover .profile-inner {
+    transform: none;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

@@ -1,0 +1,384 @@
+/* Contact section - cleaned + no conflicting rules */
+
+/* reuse global variables: --accent, --text, --muted, etc. */
+:root {
+    --accent-rgb: 30, 110, 240;
+}
+
+/* Section layout & breathing room */
+.contact-section {
+    padding: 80px 0 140px;
+    min-height: calc(100vh - var(--header-h));
+    animation: pageFadeIn 700ms ease both;
+    box-sizing: border-box;
+}
+
+/* title and subtitle */
+.section-title {
+    font-size: 36px;
+    text-align: center;
+    margin: 0 0 6px;
+}
+
+.section-sub {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 0 30px;
+    font-size: 14px;
+}
+
+/* grid layout - more room and fluid behavior */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 34px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 18px;
+    box-sizing: border-box;
+}
+
+/* CARD base */
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.008));
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 16px 46px rgba(2, 6, 23, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform 320ms cubic-bezier(.16, .9, .2, 1), box-shadow 320ms, background 320ms;
+    will-change: transform;
+}
+
+/* slightly stronger lift on hover for cards (desktop) */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 26px 64px rgba(2, 6, 23, 0.6);
+}
+
+/* form card specifics */
+.form-card {
+    padding: 30px;
+}
+
+.card-title {
+    font-size: 18px;
+    margin: 0 0 18px;
+    color: var(--text);
+}
+
+.card-title.small {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+/* form layout - more breathing space */
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* label + field container */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+/* labels (visually subtle) */
+.field-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 2px;
+}
+
+/* inputs & textarea — larger padding and softer borders */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.01);
+    color: var(--text);
+    resize: vertical;
+    transition: box-shadow 260ms ease, border-color 240ms ease, background 240ms ease, transform 220ms ease;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* focus state — stronger glow */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: rgba(var(--accent-rgb), 0.95);
+    box-shadow: 0 12px 40px rgba(var(--accent-rgb), 0.14);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* textarea height control */
+.contact-form textarea {
+    min-height: 160px;
+}
+
+/* form actions - submit */
+.form-actions {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+}
+
+/* SEND BUTTON - cleaned, compact, hover works reliably */
+.send-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    min-width: 140px;
+    font-size: 14px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    background: linear-gradient(180deg, var(--accent), #0f4fd6);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, filter 180ms ease;
+    /* small entrance (opacity only) so transform isn't locked by animation */
+    opacity: 0;
+    animation: popInButton 720ms cubic-bezier(.2, .9, .2, 1) 340ms both;
+}
+
+/* Hover & active states */
+.send-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(16, 24, 40, 0.5);
+    filter: saturate(1.06);
+}
+
+.send-btn:active {
+    transform: translateY(-1px);
+}
+
+/* icon inside send button */
+.send-btn .icon-send {
+    width: 16px;
+    height: 16px;
+    opacity: 0.98;
+}
+
+/* right column stack */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* connect card with button grid */
+.connect-card .connect-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* connect buttons: subtle glass by default, glow on hover (accent) */
+.connect-btn {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.007), rgba(255, 255, 255, 0.006));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform 220ms cubic-bezier(.16, .9, .2, 1), background 220ms, box-shadow 220ms, color 220ms, filter 220ms;
+    will-change: transform, box-shadow;
+}
+
+/* icon size + base opacity */
+.connect-btn .icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.95;
+    display: inline-block;
+    transition: transform 220ms, filter 220ms, opacity 220ms;
+}
+
+/* hover: raise + glow using accent */
+.connect-btn:hover {
+    transform: translateY(-6px) scale(1.01);
+    background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.04));
+    box-shadow: 0 18px 46px rgba(var(--accent-rgb), 0.12), 0 6px 18px rgba(2, 6, 23, 0.25);
+    color: #fff;
+    filter: saturate(1.05);
+}
+
+.connect-btn:hover .icon {
+    transform: translateY(-2px) scale(1.05);
+    filter: drop-shadow(0 8px 22px rgba(var(--accent-rgb), 0.24));
+}
+
+/* Info card: blue gradient (Let's Work Together) */
+.info-card {
+    padding: 22px;
+    background: linear-gradient(180deg, #0f4fd6 0%, #1e6ef0 100%);
+    color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 22px 60px rgba(30, 80, 200, 0.18);
+    border: 0;
+}
+
+.info-card .card-title {
+    color: #fff;
+}
+
+.info-card .info-text {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.info-card .info-list {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.info-list li {
+    margin: 10px 0;
+}
+
+/* button styles fallback (reused) */
+.btn {
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* CARD & FORM & FIELDS entrance animation (exclude .send-btn so it doesn't lock transform) */
+.contact-grid .card,
+.right-column .card,
+.contact-form .field {
+    transform-origin: center;
+    opacity: 0;
+    transform: translateY(18px) scale(.992);
+    animation: popIn 820ms cubic-bezier(.2, .9, .2, 1) both;
+}
+
+/* stagger timings */
+.contact-grid .card {
+    animation-delay: 140ms;
+}
+
+.right-column .card {
+    animation-delay: 240ms;
+}
+
+.contact-form .field {
+    animation-delay: 100ms;
+}
+
+/* Button animation (opacity + subtle translate) */
+@keyframes popInButton {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* general popIn and pageFadeIn (longer) */
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.992);
+        filter: blur(.2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: none;
+    }
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 980px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 0 14px;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .right-column {
+        order: 2;
+        gap: 16px;
+    }
+
+    .send-btn {
+        min-width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 540px) {
+    .connect-card .connect-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .connect-btn {
+        padding: 14px 18px;
+        justify-content: flex-start;
+    }
+
+    .contact-section {
+        padding: 40px 0 120px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 14px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .section-title {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .info-text {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,109 @@
+.achievements-section {
+  padding: 100px 16px 120px;
+}
+
+ .achievements-section .section-title {
+  text-align: center;
+  font-size: clamp(30px, 4vw, 38px);
+  margin-top: 20px;
+  margin-bottom: 40px; 
+}
+
+.achievements-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 32px; 
+}
+
+.achievement-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.015)
+  );
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 26px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(2, 6, 23, 0.55);
+  transition: box-shadow 0.3s ease;
+}
+
+.achievement-card:hover {
+  box-shadow:
+    0 28px 60px rgba(2, 6, 23, 0.75),
+    0 0 28px rgba(30, 110, 240, 0.25);
+}
+
+.achievement-card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.short {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+
+.expand p {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.achievement-card.open .expand {
+  max-height: 240px;
+}
+
+.toggle-btn {
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle-btn:hover {
+  text-decoration: underline;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .achievement-card {
+    padding: 22px;
+  }
+
+  .section-title {
+    margin-bottom: 60px;
+  }
+}

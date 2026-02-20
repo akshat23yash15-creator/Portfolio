@@ -1,0 +1,244 @@
+:root {
+    --header-h: 72px;
+    --drawer-w: 300px;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.02),
+            rgba(255, 255, 255, 0.01));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
+.edge-bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.edge-left,
+.edge-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 12px;
+}
+
+.logo {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--accent), #0f4fd6);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.logo.small {
+    padding: 8px 12px;
+}
+
+.nav {
+    display: flex;
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 12px;
+}
+
+.nav-link {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 120ms ease, background 160ms ease;
+}
+
+.nav-link:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+}
+
+.theme-toggle svg {
+    display: block;
+    transition: transform 300ms ease;
+}
+
+.theme-toggle:hover svg {
+    transform: rotate(20deg);
+}
+
+.hamburger {
+    display: none;
+    width: 46px;
+    height: 40px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    border-radius: 8px;
+    cursor: pointer;
+
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+.hamburger-inner {
+    position: relative;
+    width: 40px;
+    height: 2px;
+    background: var(--text);
+}
+
+.hamburger-inner::before,
+.hamburger-inner::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+}
+
+.hamburger-inner::before {
+    top: -7px;
+}
+
+.hamburger-inner::after {
+    top: 7px;
+}
+
+.hamburger.open .hamburger-inner {
+    background: transparent;
+}
+
+.hamburger.open .hamburger-inner::before {
+    transform: translate(-50%, 8px) rotate(45deg);
+}
+
+.hamburger.open .hamburger-inner::after {
+    transform: translate(-50%, -8px) rotate(-45deg);
+}
+
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: 200ms;
+    z-index: 1100;
+}
+
+.mobile-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--drawer-w);
+    max-width: 90%;
+    height: 100vh;
+    background: rgba(10, 12, 14, 0.98);
+    transform: translateX(-100%);
+    transition: 300ms ease;
+    z-index: 1200;
+}
+
+.mobile-drawer.open {
+    transform: translateX(0);
+}
+
+.mobile-drawer-inner {
+    padding: 18px;
+}
+
+.mobile-drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mobile-drawer-top .logo {
+    flex: 0 0 auto;
+}
+
+.mobile-nav {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-nav .nav-link {
+    color: #e6eef6;
+}
+
+.close-drawer {
+    background: transparent;
+    border: none;
+    color: #e6eef6;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 6px 8px;
+}
+
+body.light .mobile-drawer {
+    background: #f6f9fc;
+}
+
+body.light .mobile-nav .nav-link {
+    color: #0b1220;
+}
+
+body.light .mobile-nav .nav-link:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.light .close-drawer {
+    color: #0b1220;
+}
+
+@media (max-width: 720px) {
+    .nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
