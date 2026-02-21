@@ -63,27 +63,50 @@ export default function About() {
 
             <div className="cards-grid">
               <div className="service-wrap">
-                <ServiceCard icon={"</>"} title="Frontend Development">
+                <ServiceCard
+                  icon={
+                    <div className="service-icon code-icon" />
+                  }
+                  title="Frontend Development">
                   React, HTML , CSS and JavaScript
                 </ServiceCard>
+
               </div>
 
               <div className="service-wrap">
-                <ServiceCard icon={"🎨"} title="UI/UX Design">
+                <ServiceCard
+                  icon={
+                    <div className="service-icon design-icon" />
+                  }
+                  title="UI/UX Design"
+                >
                   Figma, Tailwind CSS, Responsive Design
                 </ServiceCard>
+
               </div>
 
               <div className="service-wrap">
-                <ServiceCard icon={"⚡"} title="Performance">
+                <ServiceCard
+                  icon={
+                    <div className="service-icon speed-icon" />
+                  }
+                  title="Performance"
+                >
                   Optimization, SEO, Web Vitals
                 </ServiceCard>
+
               </div>
 
               <div className="service-wrap">
-                <ServiceCard icon={"📱"} title="Mobile First">
+                <ServiceCard
+                  icon={
+                    <div className="service-icon mobile-icon" />
+                  }
+                  title="Mobile First"
+                >
                   Responsive, Progressive Web Apps
                 </ServiceCard>
+
               </div>
             </div>
           </div>

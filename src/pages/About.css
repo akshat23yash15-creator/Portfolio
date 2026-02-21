@@ -63,14 +63,29 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 22px;
     }
+.service-wrap {
+    border-radius: 20px;
+    transition: 
+        transform 300ms cubic-bezier(.16, .9, .2, 1),
+        box-shadow 300ms ease,
+        border-color 300ms ease;
 
-    .service-wrap {
-        transition: transform 300ms cubic-bezier(.16, .9, .2, 1);
-    }
+    border: 1px solid rgba(30,110,240,0.25);
+}
 
-    .service-wrap:hover {
-        transform: translateY(-10px);
-    }
+/* Hover Glow */
+.service-wrap:hover {
+    transform: translateY(-8px);
+
+    border: 1px solid rgba(30,110,240,0.9);
+
+    box-shadow:
+        0 0 0 1px rgba(30,110,240,0.4),
+        0 8px 30px rgba(30,110,240,0.35),
+        0 0 60px rgba(30,110,240,0.25);
+}
+
+
 
 
     .skills-page {
@@ -258,6 +273,36 @@
     .skill-svg.cpp {
         background: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg") center/contain no-repeat;
     }
+
+
+
+
+    .service-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+/* Frontend */
+.code-icon {
+  background: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg") center/contain no-repeat;
+}
+
+/* Design */
+.design-icon {
+  background: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg") center/contain no-repeat;
+}
+
+/* Performance */
+.speed-icon {
+  background: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg") center/contain no-repeat;
+}
+
+/* Mobile */
+.mobile-icon {
+  background: url("https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg") center/contain no-repeat;
+}
+
 
 
     @keyframes fadeSlideRight {
