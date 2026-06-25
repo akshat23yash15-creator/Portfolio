@@ -3,22 +3,32 @@ import "./Projects.css";
 
 export default function Projects() {
   const projects = [
-    {
-      title: "E-Commerce Platform",
-      desc: "Full-featured shopping platform with payments and inventory.",
-      tags: ["React", "Node.js", "MongoDB"],
-    },
-    {
-      title: "Movie Recommender System",
-      desc: "Modern UI movie recommender that suggests movies of your choice.",
-      tags: ["React", "CSS3"],
-    },
-    {
-      title: "Portfolio Website",
-      desc: "Animated developer portfolio with dark theme and transitions.",
-      tags: ["React", "CSS", "Canvas"],
-    },
-  ];
+  {
+    title: "E-Commerce Platform",
+    desc: "Full-featured shopping platform with payments and inventory.",
+    tags: ["React", "Node.js", "MongoDB"],
+    link: "https://e-commerce-webapp-neon.vercel.app/"
+  },
+  {
+    title: "Movie Recommender System",
+    desc: "Modern UI movie recommender that suggests movies of your choice.",
+    tags: ["React", "CSS3"],
+    link: "https://movie-recommender-ssom.vercel.app/"
+  },
+  {
+    title: "Portfolio Website",
+    desc: "Animated developer portfolio with dark theme and transitions.",
+    tags: ["React", "CSS", "Canvas"],
+    link: "https://portfolio-n551.vercel.app/"
+  },
+  {
+    title: "Solar Senitel",
+    desc: "Animated developer portfolio with dark theme and transitions.",
+    tags: ["React", "CSS", "Three js", "Javascript"],
+    link: "https://solar-senital.vercel.app/"
+  },
+];
+
 
   const itemsRef = useRef([]);
   const timelineRef = useRef(null);
@@ -87,7 +97,9 @@ export default function Projects() {
               style={{
                 "--delay":
                   i === 0 ? "0ms" : i === 1 ? "220ms" : `${i * 120}ms`,
-              }}
+
+              }
+            }
             >
               <span className="timeline-dot" />
 
@@ -103,7 +115,7 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <a className="view-btn" href="#">
+                <a className="view-btn" href={p.link} target="_blank" rel="noopener noreferrer">
                   View Project →
                 </a>
               </article>

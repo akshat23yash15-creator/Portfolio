@@ -188,43 +188,84 @@
 }
 
 /* connect buttons: subtle glass by default, glow on hover (accent) */
-.connect-btn {
-    display: inline-flex;
-    gap: 12px;
-    align-items: center;
-    padding: 14px 16px;
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--text);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.007), rgba(255, 255, 255, 0.006));
-    border: 1px solid rgba(255, 255, 255, 0.03);
-    transition: transform 220ms cubic-bezier(.16, .9, .2, 1), background 220ms, box-shadow 220ms, color 220ms, filter 220ms;
-    will-change: transform, box-shadow;
+/* ===========================
+   CONNECT BUTTONS
+=========================== */
+
+.connect-card .connect-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
 }
 
-/* icon size + base opacity */
-.connect-btn .icon {
-    width: 18px;
-    height: 18px;
-    opacity: 0.95;
-    display: inline-block;
-    transition: transform 220ms, filter 220ms, opacity 220ms;
+.connect-btn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:15px 18px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    background:#f8fbff;
+
+    border:1px solid #d9e7ff;
+
+    color:#1e293b;
+
+    transition:all .35s ease;
+
+    box-shadow:
+        0 6px 18px rgba(30,110,240,.08);
+
+    overflow:hidden;
 }
 
-/* hover: raise + glow using accent */
-.connect-btn:hover {
-    transform: translateY(-6px) scale(1.01);
-    background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent-rgb), 0.04));
-    box-shadow: 0 18px 46px rgba(var(--accent-rgb), 0.12), 0 6px 18px rgba(2, 6, 23, 0.25);
-    color: #fff;
-    filter: saturate(1.05);
+.connect-btn span{
+    font-size:15px;
+    font-weight:600;
+    color:#1f2937;
 }
 
-.connect-btn:hover .icon {
-    transform: translateY(-2px) scale(1.05);
-    filter: drop-shadow(0 8px 22px rgba(var(--accent-rgb), 0.24));
+.connect-btn svg{
+    width:22px;
+    height:22px;
+    color:#2563eb;
+    fill:currentColor;
+    transition:.35s;
+}
+.connect-btn:hover{
+
+    transform:translateY(-6px);
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    border-color:#2563eb;
+
+    color:white;
+
+    box-shadow:
+        0 18px 35px rgba(37,99,235,.35);
 }
 
+.connect-btn:hover span{
+    color:white;
+}
+
+.connect-btn:hover svg{
+    color:white;
+    transform:scale(1.1) rotate(-8deg);
+}
+
+.connect-btn:active{
+    transform:translateY(-2px);
+}
 /* Info card: blue gradient (Let's Work Together) */
 .info-card {
     padding: 22px;

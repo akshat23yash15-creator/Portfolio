@@ -26,6 +26,15 @@ export default function Achievements() {
       full:
         "Demonstrated leadership, teamwork, and problem-solving skills through multiple academic and technical projects, coordinating with peers and delivering consistent outcomes.",
     },
+   {
+  title: "Internship Common Aptitude Test",
+  subtitle: "Certificate of Participation • ICAT • June 2026",
+  short:
+    "Received a Certificate of Participation for successfully taking part in the Internship Common Aptitude Test (ICAT), demonstrating aptitude, problem-solving, and analytical skills.",
+
+  full:
+    "Awarded a Certificate of Participation for successfully participating in the Internship Common Aptitude Test (ICAT) held on 24th June 2026. The assessment evaluated core aptitude, logical reasoning, analytical thinking, and problem-solving abilities, reflecting a commitment to continuous learning and professional development."
+},
   ];
 
   return (
